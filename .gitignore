@@ -1,0 +1,12 @@
+# Build outputs
+result
+result-*
+
+# Nix / direnv
+.direnv/
+
+# Editor and OS junk
+*~
+*.swp
+*.swo
+.DS_Store
