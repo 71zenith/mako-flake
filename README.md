@@ -25,22 +25,22 @@ make sure `nixpkgs.config.allowUnfree` is enabled in your configuration.
 ### Run directly from the flake
 
 ```sh
-nix run /home/zen/code/mako-flake
-nix run /home/zen/code/mako-flake#mako-cli -- --help
-nix run /home/zen/code/mako-flake#mako-launch -- vkcube
+nix run github:71zenith/mako-flake
+nix run github:71zenith/mako-flake#mako-cli -- --help
+nix run github:71zenith/mako-flake#mako-launch -- vkcube
 ```
 
 ### Install into a profile
 
 ```sh
-nix profile install /home/zen/code/mako-flake
+nix profile install github:71zenith/mako-flake
 ```
 
 ### NixOS
 
 ```nix
 {
-  inputs.mako-flake.url = "path:/home/zen/code/mako-flake";
+  inputs.mako-flake.url = "github:71zenith/mako-flake";
 
   outputs = { nixpkgs, mako-flake, ... }: {
     nixosConfigurations.my-host = nixpkgs.lib.nixosSystem {
@@ -62,7 +62,7 @@ nix profile install /home/zen/code/mako-flake
 
 ```nix
 {
-  inputs.mako-flake.url = "path:/home/zen/code/mako-flake";
+  inputs.mako-flake.url = "github:71zenith/mako-flake";
 
   # inside home-manager configuration, with unfree packages allowed:
   home.packages = [
